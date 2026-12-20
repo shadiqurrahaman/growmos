@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { CALENDLY_URL, domainPath, domains } from "@/lib/domains";
 
 export default function Footer() {
   return (
@@ -7,12 +9,18 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <Link href="/" className="footer__logo">
-              <span className="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span className="brand-wordmark">GrowMos</span>
+              <Image
+                src="/images/brand/growmos-logo-dark.png"
+                alt="GrowMos"
+                width={420}
+                height={126}
+                unoptimized /* pre-sized file; the optimizer's AVIF encode hangs on this logo */
+                className="site-logo site-logo--footer"
+              />
             </Link>
             <p className="footer__tagline">
-              Your dedicated data and growth partner. We design, build, and
-              maintain the data foundation your business runs on.
+              Online Presence & Strategy, GTM Engineering, and AI Automation in
+              one system, built to turn your budget into real sales and profit.
             </p>
             <div className="footer__social" aria-label="Social links">
               <a href="mailto:hello@growmos.com?subject=Social%20channel%20request" className="footer__social-link" aria-label="LinkedIn">
@@ -33,65 +41,28 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="footer__links">
-            <h4 className="footer__title">Data Solutions</h4>
-            <ul className="footer__list">
-              <li>
-                <Link href="/data-pipeline-engineering">Data Pipeline Engineering</Link>
-              </li>
-              <li>
-                <Link href="/cloud-data-warehousing">Cloud Data Warehousing</Link>
-              </li>
-              <li>
-                <Link href="/bi-dashboards">BI &amp; Dashboards</Link>
-              </li>
-              <li>
-                <Link href="/crm-data-integration">CRM Data Integration</Link>
-              </li>
-              <li>
-                <Link href="/reverse-etl-activation">Reverse ETL &amp; Activation</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer__links">
-            <h4 className="footer__title">Growth Services</h4>
-            <ul className="footer__list">
-              <li>
-                <Link href="/meta-ads">Meta Ads</Link>
-              </li>
-              <li>
-                <Link href="/google-ads">Google Ads</Link>
-              </li>
-              <li>
-                <Link href="/social-media-management">Social Media Management</Link>
-              </li>
-              <li>
-                <Link href="/ai-video-editing">AI Video &amp; Editing</Link>
-              </li>
-              <li>
-                <Link href="/custom-software-development">Custom Software</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer__links">
-            <h4 className="footer__title">Company</h4>
-            <ul className="footer__list">
-              <li>
-                <Link href="/about">About Us</Link>
-              </li>
-              <li>
-                <Link href="/blog">Blog</Link>
-              </li>
-              <li>
-                <Link href="/contact">Contact</Link>
-              </li>
-            </ul>
-          </div>
+          {domains.map((d) => (
+            <div className="footer__links" key={d.slug}>
+              <h4 className="footer__title">
+                <Link href={domainPath(d.slug)}>{d.num}. {d.name}</Link>
+              </h4>
+              <ul className="footer__list">
+                {d.modules.map((m) => (
+                  <li key={m.id}>
+                    <Link href={`${domainPath(d.slug)}#${m.id}`}>{m.shortTitle}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div className="footer__contact">
-            <h4 className="footer__title">Get in Touch</h4>
+            <h4 className="footer__title">Company</h4>
+            <ul className="footer__list footer__list--company">
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+            </ul>
             <ul className="footer__contact-list">
               <li>
                 <i className="fa-solid fa-envelope"></i>
@@ -99,7 +70,7 @@ export default function Footer() {
               </li>
               <li>
                 <i className="fa-solid fa-calendar-check"></i>
-                <a href="https://calendly.com/hello-growmos/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
+                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
               </li>
               <li>
                 <i className="fa-solid fa-location-dot"></i>

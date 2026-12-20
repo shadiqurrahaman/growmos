@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getDB } from "@/lib/db";
 import { siteUrl, pageUrl } from "@/lib/seo";
+import { domainPath, domains } from "@/lib/domains";
 
 async function getPostSlugs() {
   try {
@@ -29,23 +30,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: SitemapEntry["changeFrequency"];
     image?: string;
   }> = [
-    { path: "", changeFrequency: "weekly", priority: 1, image: "/images/dashboard.jpg" },
+    { path: "", changeFrequency: "weekly", priority: 1, image: "/images/brand/og-image.png" },
     { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
     { path: "/about", changeFrequency: "monthly", priority: 0.6 },
     { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/data-pipeline-engineering", changeFrequency: "monthly", priority: 0.9, image: "/images/services/data-pipeline.jpg" },
-    { path: "/cloud-data-warehousing", changeFrequency: "monthly", priority: 0.9, image: "/images/services/data-warehousing.jpg" },
-    { path: "/bi-dashboards", changeFrequency: "monthly", priority: 0.9, image: "/images/services/bi-dashboard.jpg" },
-    { path: "/bi-reporting-ai", changeFrequency: "monthly", priority: 0.8, image: "/images/svc-bi-ai.jpg" },
-    { path: "/crm-data-integration", changeFrequency: "monthly", priority: 0.8, image: "/images/services/crm-integration.jpg" },
-    { path: "/reverse-etl-activation", changeFrequency: "monthly", priority: 0.8, image: "/images/services/data-transformation.jpg" },
-    { path: "/meta-ads", changeFrequency: "monthly", priority: 0.7, image: "/images/svc-digital-marketing.jpg" },
-    { path: "/google-ads", changeFrequency: "monthly", priority: 0.7, image: "/images/web_analytics.jpg" },
-    { path: "/social-media-management", changeFrequency: "monthly", priority: 0.7, image: "/images/social_media_marketing.jpg" },
-    { path: "/ai-video-editing", changeFrequency: "monthly", priority: 0.7 },
-    { path: "/custom-software-development", changeFrequency: "monthly", priority: 0.7, image: "/images/svc-software-dev.jpg" },
+    ...domains.map((d) => ({
+      path: domainPath(d.slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     { path: "/integrations/salesforce", changeFrequency: "monthly", priority: 0.7 },
     { path: "/integrations/hubspot", changeFrequency: "monthly", priority: 0.7 },
   ];

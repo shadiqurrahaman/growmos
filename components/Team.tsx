@@ -126,7 +126,6 @@ export default function Team() {
         </div>
         <p className="team-section__note">
           Founder and named leads introduce themselves on every discovery call.
-          Full team profiles, headshots, and certifications roll in as we grow.
         </p>
       </div>
     </section>

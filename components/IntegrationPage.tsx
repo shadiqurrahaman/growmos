@@ -70,8 +70,8 @@ export default function IntegrationPage(data: IntegrationPageData) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Integrations",
-        item: pageUrl("/crm-data-integration"),
+        name: "GTM Engineering",
+        item: pageUrl("/services/gtm-engineering"),
       },
       {
         "@type": "ListItem",
@@ -105,8 +105,8 @@ export default function IntegrationPage(data: IntegrationPageData) {
               <Link href="/contact" className="btn btn--primary btn--lg">
                 Book a {data.brand} Briefing <i className="fa-solid fa-arrow-right"></i>
               </Link>
-              <Link href="/crm-data-integration" className="btn btn--ghost btn--lg">
-                See the Full CRM Integration Service
+              <Link href="/services/gtm-engineering" className="btn btn--ghost btn--lg">
+                See GTM Engineering
               </Link>
             </div>
           </div>

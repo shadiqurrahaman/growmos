@@ -8,22 +8,38 @@ export const siteUrl =
 
 export const siteName = "GrowMos";
 
+// Brand colour from the logo package ("GrowMos Royal Blue").
+export const brandBlue = "#2E39BB";
+
 export const siteTagline =
-  "Data systems for ambitious B2B teams.";
+  "Data, AI, and smart ads that turn your budget into real sales and profit.";
 
 export const siteDescription =
-  "Production data pipelines, cloud warehouses, and BI dashboards for B2B teams. dbt, Fivetran, BigQuery, Power BI. First dashboard live in 4 weeks, 99.5% uptime, fixed-fee engagements.";
+  "GrowMos combines Online Presence & Strategy, GTM Engineering, and AI Automation into one system: social profiles, ads and outreach, content, data pipelines and warehousing, and 24/7 WhatsApp AI sales agents.";
 
 // Homepage-specific overrides — concrete value-prop + proof + CTA.
 // Used only by app/(public)/page.tsx; other routes still inherit
 // `defaultTitle` and `siteDescription` from app/layout.tsx.
 export const homeTitle =
-  "Data Engineering & BI Dashboards for B2B | GrowMos";
+  "Data, AI & Smart Ads That Turn Budget Into Profit | GrowMos";
 
 export const homeDescription =
-  "Production dbt + BigQuery pipelines and Power BI dashboards for B2B teams. First dashboard in 4 weeks, 99.5% uptime. Book a free 30-min call.";
+  "Online Presence & Strategy, GTM Engineering, and AI Automation in one system. More customers, less wasted ad spend, and your real net profit every day. Book a free 30-min call.";
 
 export const siteKeywords = [
+  "outcome-as-a-service",
+  "social media profile setup",
+  "content distribution strategy",
+  "GTM engineering",
+  "profitable Meta Ads",
+  "Google Ads management",
+  "server-side tracking",
+  "Meta Conversions API",
+  "server-side GTM",
+  "net profit dashboard",
+  "WhatsApp AI sales agent",
+  "CRM automation",
+  "n8n automation",
   "data engineering services",
   "data pipeline consulting",
   "BI dashboard development",
@@ -51,6 +67,13 @@ export const siteSocialLinks = [
 
 // Reusable Knows-About list (used by service schema too).
 export const siteKnowsAbout = [
+  "Online Presence & Strategy",
+  "Social Media Management",
+  "GTM Engineering",
+  "AI & Business Automation",
+  "Server-Side Tracking",
+  "Meta Conversions API",
+  "WhatsApp AI Agents",
   "Data Engineering",
   "Business Intelligence",
   "Cloud Data Warehousing",
@@ -73,12 +96,9 @@ export const siteKnowsAbout = [
 ];
 
 export const siteServiceTypes = [
-  "Data Engineering",
-  "Business Intelligence",
-  "Cloud Data Warehousing",
-  "CRM Data Integration",
-  "Reverse ETL Activation",
-  "Managed DataOps",
+  "Online Presence & Strategy",
+  "GTM Engineering",
+  "AI & Business Automation",
 ];
 
 // Contact and conversion constants — used by layout, contact page, and llms endpoints.
@@ -107,22 +127,19 @@ export const siteFounder = {
   ],
 };
 
-// Default OG fallback image (home + service pages).
-export const defaultOgImage = "/images/dashboard.jpg";
+// Default OG / social share image (home + all pages without their own):
+// the brand lockup, blue GrowMos icon + white GROWMOS wordmark on deep slate.
+export const defaultOgImage = "/images/brand/og-image.png";
 
-// Default OG image alt — describes what's actually in /images/dashboard.jpg:
-// a data analyst reviewing BI dashboards and KPI charts on screen.
 // Used everywhere `defaultOgImage` is referenced so alt stays consistent.
 export const defaultOgImageAlt =
-  "GrowMos data analyst reviewing BI dashboards and KPI charts on screen";
+  "GrowMos logo: blue circular icon with the GROWMOS wordmark on a dark background";
 
 // Build a canonical absolute URL from a site-rooted path.
 export function pageUrl(path: string): string {
   return `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-// First dashboard image = LCP candidate for the homepage hero.
-export const homeHeroLcpImage = "/images/dashboards/saas-dashboard.webp";
 
 import type { Metadata } from "next";
 

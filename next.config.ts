@@ -53,12 +53,19 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      // Production only: in `next dev`, chunk filenames are NOT content-hashed,
+      // so a year-long immutable cache makes the browser keep stale CSS/JS
+      // after edits (Next.js warns about this at startup).
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/_next/static/(.*)",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+              ],
+            },
+          ]
+        : []),
     ];
   },
   async redirects() {
@@ -77,6 +84,25 @@ const nextConfig: NextConfig = {
         destination: "https://www.growmos.com/:path*",
         permanent: true,
       },
+      // Legacy single-service pages → the 3 core pillars. Permanent so search
+      // rankings and bookmarks carry over.
+      ...[
+        ["/meta-ads", "/services/online-presence"],
+        ["/google-ads", "/services/online-presence"],
+        ["/social-media-management", "/services/online-presence"],
+        ["/ai-video-editing", "/services/online-presence"],
+        ["/data-pipeline-engineering", "/services/gtm-engineering"],
+        ["/cloud-data-warehousing", "/services/gtm-engineering"],
+        ["/bi-dashboards", "/services/gtm-engineering"],
+        ["/bi-reporting-ai", "/services/gtm-engineering"],
+        ["/crm-data-integration", "/services/gtm-engineering"],
+        ["/reverse-etl-activation", "/services/ai-automation"],
+        ["/custom-software-development", "/services/ai-automation"],
+        // Interim slugs from the first restructure draft
+        ["/services/business-strategy", "/services/online-presence"],
+        ["/services/data-intelligence", "/services/gtm-engineering"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: "/services", destination: "/#services", permanent: false },
     ];
   },
   images: {
