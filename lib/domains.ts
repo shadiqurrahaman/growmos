@@ -66,7 +66,9 @@ export interface Domain {
   seo: { title: string; description: string };
 }
 
-export const WHATSAPP_PHONE = "15551234567"; // TODO: replace with the real GrowMos WhatsApp number (digits only, with country code)
+// GrowMos WhatsApp: 01531961756 (Bangladesh), in international format for wa.me links
+// (country code 880 replaces the leading 0; digits only).
+export const WHATSAPP_PHONE = "8801531961756";
 export const CALENDLY_URL = "https://calendly.com/hello-growmos/30min";
 
 export const domains: Domain[] = [

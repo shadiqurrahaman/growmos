@@ -1,3 +1,5 @@
+import { WHATSAPP_PHONE } from "./domains";
+
 // Canonical site URL — always use www.growmos.com.
 // Apex growmos.com → www with a 301 in next.config.ts.
 export const siteUrl =
@@ -103,8 +105,8 @@ export const siteServiceTypes = [
 
 // Contact and conversion constants — used by layout, contact page, and llms endpoints.
 export const siteEmail = "hello@growmos.com";
-export const sitePhone = "+1-555-123-4567";
-export const siteWhatsApp = "https://wa.me/15551234567";
+export const sitePhone = `+${WHATSAPP_PHONE}`; // E.164, used in Organization / ContactPage schema
+export const siteWhatsApp = `https://wa.me/${WHATSAPP_PHONE}`;
 export const siteCalendly = "https://calendly.com/hello-growmos/30min";
 
 // Founder / E-E-A-T attribution. Re-used across layout JSON-LD, about page,
