@@ -193,6 +193,63 @@ h1, h2, h3, h4 { font-family: var(--font-family); color: var(--gm-ink); }
 .header.scrolled { background: rgba(255, 255, 255, 0.96) !important; }
 .nav__link { font-weight: 500; color: var(--gm-ink); }
 .nav__link:hover { color: var(--gm-primary); }
+/* Header buttons (Services trigger, mobile toggle/close) are real <button>s: reset UA styles */
+.nav__link--dropdown, .nav__toggle, .nav__close {
+ background: none;
+ border: 0;
+ font: inherit;
+ color: inherit;
+ cursor: pointer;
+}
+.nav__link--dropdown { align-items: center; gap: 2px; font-weight: 500; color: var(--gm-ink); padding: var(--spacing-sm) 0; }
+@media (min-width: 992px) { .nav__link--dropdown { display: inline-flex; } }
+.nav__link--dropdown:hover, .nav__item--has-dropdown.is-open .nav__link--dropdown { color: var(--gm-primary); }
+.nav__link--dropdown:focus-visible, .nav__toggle:focus-visible, .nav__close:focus-visible { outline: 2px solid var(--gm-primary); outline-offset: 4px; border-radius: 6px; }
+.nav__item--has-dropdown.is-open .nav__dropdown-arrow { transform: rotate(180deg); }
+
+/* Services dropdown: invisible bridge over the gap so moving down never "leaves" the menu */
+@media (min-width: 992px) {
+ .nav__dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+ }
+ .nav__dropdown { width: 400px; border-radius: 16px; border-color: var(--gm-line); padding: 10px; }
+}
+.nav__svc-item { border-radius: 12px; }
+a.nav__svc-toggle { text-decoration: none; color: inherit; border-radius: 12px; }
+a.nav__svc-toggle:hover, a.nav__svc-toggle:focus-visible { background: var(--gm-page); outline: none; }
+a.nav__svc-toggle:hover .nav__svc-chevron { color: var(--gm-primary); transform: translateX(3px); }
+.nav__svc-name { color: var(--gm-ink) !important; }
+.nav__dropdown-section-title { padding: 6px 12px 8px !important; color: var(--gm-soft) !important; }
+.nav__dropdown-all {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin: 6px 4px 2px;
+ padding: 10px 12px;
+ border-top: 1px solid var(--gm-line);
+ font-size: 0.85rem;
+ font-weight: 600;
+ color: var(--gm-primary);
+ text-decoration: none;
+}
+.nav__dropdown-all:hover { color: var(--gm-primary-700); }
+.nav__dropdown-all i { font-size: 0.75rem; transition: transform 0.2s ease; }
+.nav__dropdown-all:hover i { transform: translateX(3px); }
+
+/* Mobile slide-out menu: keep the Services accordion inside the panel */
+@media (max-width: 991px) {
+ #nav-menu { padding-left: 28px; padding-right: 28px; }
+ .nav__list > li { min-width: 0; max-width: 100%; }
+ .nav__svc-desc { white-space: normal; }
+ a.nav__svc-toggle { padding: 10px 8px; align-items: flex-start; }
+ .nav__svc-chevron { margin-top: 10px; }
+}
+
 /* Brand logo (from the GrowMos logo package) */
 /* (named site-logo: an unused legacy .brand-logo rule in styles.css adds a white tile) */
 .site-logo { display: block; height: 38px; width: auto; }
