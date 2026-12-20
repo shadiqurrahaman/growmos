@@ -126,6 +126,9 @@ export default function AdminDashboard() {
           <Link href="/admin/email" className="text-gray-500 hover:text-indigo-600 text-sm px-3 py-2 rounded-lg hover:bg-indigo-50 transition-colors flex items-center gap-1.5">
             <i className="fa-solid fa-envelope"></i> Email
           </Link>
+          <Link href="/admin/brain" className="text-gray-500 hover:text-purple-600 text-sm px-3 py-2 rounded-lg hover:bg-purple-50 transition-colors flex items-center gap-1.5">
+            <i className="fa-solid fa-brain"></i> Brain
+          </Link>
           <Link href="/" className="text-gray-500 hover:text-gray-700 text-sm px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors" target="_blank">
             <i className="fa-solid fa-arrow-up-right-from-square mr-1"></i> View Site
           </Link>
