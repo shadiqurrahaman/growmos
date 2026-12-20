@@ -1,152 +1,64 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { CALENDLY_URL, domainPath, domains } from "@/lib/domains";
 
-const services = [
-  // ---- Data Solutions (lead with these) ----
-  {
-    icon: "fa-solid fa-database",
-    color: "blue",
-    name: "Data Pipeline Engineering",
-    desc: "Fivetran, Airbyte, dbt pipelines",
-    href: "/data-pipeline-engineering",
-    subs: [
-      { label: "Source connectors & sync", hash: "#sources-sync" },
-      { label: "dbt transformations", hash: "#transformations" },
-      { label: "Orchestration & scheduling", hash: "#orchestration" },
-      { label: "Observability & lineage", hash: "#monitoring" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-cube",
-    color: "cyan",
-    name: "Cloud Data Warehousing",
-    desc: "BigQuery, Fabric, Snowflake",
-    href: "/cloud-data-warehousing",
-    subs: [
-      { label: "Warehouse architecture", hash: "#warehouse-architecture" },
-      { label: "Fabric / BigQuery / Snowflake", hash: "#fabric-bigquery-snowflake" },
-      { label: "Migration from legacy", hash: "#migration" },
-      { label: "Cost & performance tuning", hash: "#cost-performance" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-chart-line",
-    color: "purple",
-    name: "BI & Dashboard Development",
-    desc: "Power BI & Metabase dashboards",
-    href: "/bi-dashboards",
-    subs: [
-      { label: "Metric modelling", hash: "#metric-modeling" },
-      { label: "Executive dashboards", hash: "#executive-dashboards" },
-      { label: "Operational dashboards", hash: "#operational-dashboards" },
-      { label: "Self-serve enablement", hash: "#self-serve-enablement" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-plug",
-    color: "orange",
-    name: "CRM Data Integration",
-    desc: "Salesforce & HubSpot unification",
-    href: "/crm-data-integration",
-    subs: [
-      { label: "Salesforce sync", hash: "#salesforce-sync" },
-      { label: "HubSpot sync", hash: "#hubspot-sync" },
-      { label: "Customer 360 model", hash: "#customer-360" },
-      { label: "Attribution modelling", hash: "#attribution" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-arrows-right-left",
-    color: "pink",
-    name: "Reverse ETL & Activation",
-    desc: "Hightouch / Census syncs",
-    href: "/reverse-etl-activation",
-    subs: [
-      { label: "Hightouch / Census setup", hash: "#hightouch-census" },
-      { label: "Modelled audiences", hash: "#audiences" },
-      { label: "Sales & support enablement", hash: "#sales-enablement" },
-      { label: "Closed-loop reporting", hash: "#closed-loop" },
-    ],
-  },
-  // ---- Growth Services ----
-  {
-    icon: "fa-brands fa-meta",
-    color: "blue",
-    name: "Performance Marketing & Paid Ads",
-    desc: "Meta & Google campaigns tied to your warehouse",
-    href: "/meta-ads",
-    subs: [
-      { label: "Audience Research & Targeting", hash: "#audience-research" },
-      { label: "Meta Pixel & Conversions API", hash: "#pixel-setup" },
-      { label: "Campaign Strategy & Funnels", hash: "#campaign-strategy" },
-      { label: "Account Management", hash: "#account-management" },
-    ],
-  },
-  {
-    icon: "fa-brands fa-google",
-    color: "orange",
-    name: "AI Google Ads",
-    desc: "Search, Shopping & Performance Max",
-    href: "/google-ads",
-    subs: [
-      { label: "Search Ads Management", hash: "#search-ads" },
-      { label: "Shopping & Merchant Center", hash: "#shopping-ads" },
-      { label: "Keyword & Competitor Research", hash: "#keyword-research" },
-      { label: "Performance Max (PMax)", hash: "#pmax" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-share-nodes",
-    color: "cyan",
-    name: "Social Media Management",
-    desc: "AI-augmented content & growth",
-    href: "/social-media-management",
-    subs: [
-      { label: "Strategy & Consulting", hash: "#strategy" },
-      { label: "Visual Branding & Templates", hash: "#branding" },
-      { label: "Platform Niche Management", hash: "#niche-management" },
-      { label: "Creator & Influencer Ops", hash: "#influencer" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-film",
-    color: "pink",
-    name: "AI Video & Editing",
-    desc: "Stop-scroll video content",
-    href: "/ai-video-editing",
-    subs: [
-      { label: "AI Video Generation", hash: "#ai-video-generation" },
-      { label: "UGC Ad Editing", hash: "#ugc-editing" },
-      { label: "E-Commerce Product Videos", hash: "#ecommerce-video" },
-      { label: "AI Workflow Integration", hash: "#ai-integration" },
-    ],
-  },
-  {
-    icon: "fa-solid fa-code",
-    color: "green",
-    name: "Custom Software & Dashboards",
-    desc: "Custom apps over your data",
-    href: "/custom-software-development",
-    subs: [
-      { label: "Web Applications", hash: "#web-apps" },
-      { label: "Mobile Apps", hash: "#mobile-apps" },
-      { label: "Custom AI Assistants", hash: "#ai-assistants" },
-      { label: "AI Workflow Automation", hash: "#ai-workflows" },
-    ],
-  },
-];
+const iconColor: Record<string, string> = { blue: "blue", violet: "purple", green: "green" };
+const CLOSE_DELAY_MS = 200; // grace period so a wobbly pointer doesn't close the menu
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"services" | null>(null);
-  const [openSub, setOpenSub] = useState<number | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const servicesRef = useRef<HTMLLIElement | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  // Hover only drives the menu on devices that really hover (mouse / trackpad);
+  // touch devices use the click toggle instead.
+  const canHover = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (min-width: 992px)").matches;
+
+  const onEnter = () => {
+    if (!canHover()) return;
+    cancelClose();
+    setServicesOpen(true);
+  };
+  const onLeave = () => {
+    if (!canHover()) return;
+    cancelClose();
+    closeTimer.current = setTimeout(() => setServicesOpen(false), CLOSE_DELAY_MS);
+  };
 
   const closeMenu = () => {
+    cancelClose();
     setMenuOpen(false);
-    setOpenDropdown(null);
-    setOpenSub(null);
+    setServicesOpen(false);
   };
+
+  // Escape closes; a click outside the Services item closes the dropdown.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        servicesRef.current?.querySelector<HTMLButtonElement>(".nav__link--dropdown")?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServicesOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [servicesOpen]);
+
+  useEffect(() => cancelClose, []);
 
   return (
     <header className="header" id="header">
@@ -157,119 +69,87 @@ export default function Header() {
           aria-hidden="true"
         ></div>
       )}
-      <nav className="nav container">
+      <nav className="nav container" aria-label="Main">
         <Link href="/" className="nav__logo" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span className="brand-wordmark">GrowMos</span>
+          <Image
+            src="/images/brand/growmos-logo-light.png"
+            alt="GrowMos"
+            width={420}
+            height={126}
+            priority
+            unoptimized /* pre-sized file; the optimizer's AVIF encode hangs on this logo */
+            className="site-logo"
+          />
         </Link>
 
         <div className={`nav__menu${menuOpen ? " show-menu" : ""}`} id="nav-menu">
           <ul className="nav__list">
-            {/* Services dropdown — trigger is an anchor to /#services */}
             <li
-              className="nav__item nav__item--has-dropdown"
-              onMouseEnter={() => setOpenDropdown("services")}
-              onMouseLeave={() => { setOpenDropdown(null); setOpenSub(null); }}
+              ref={servicesRef}
+              className={`nav__item nav__item--has-dropdown${servicesOpen ? " is-open" : ""}`}
+              onMouseEnter={onEnter}
+              onMouseLeave={onLeave}
             >
-              <Link
-                href="/#services"
+              <button
+                type="button"
                 className="nav__link nav__link--dropdown"
-                onClick={closeMenu}
-                aria-label="Jump to services section"
+                aria-expanded={servicesOpen}
+                aria-controls="services-dropdown"
+                onClick={() => {
+                  cancelClose();
+                  // With a mouse, hovering already opened it: a click must not toggle it shut.
+                  // On touch / small screens the click is the only way in, so it toggles.
+                  setServicesOpen((o) => (canHover() ? true : !o));
+                }}
               >
                 Services
-                <i className="fa-solid fa-chevron-down nav__dropdown-arrow"></i>
-              </Link>
-              {openDropdown === "services" && (
-                <div className="nav__dropdown" id="services-dropdown">
-                  <div className="nav__dropdown-section">
-                    <div className="nav__dropdown-section-title">Data Solutions</div>
-                    <ul className="nav__svc-list">
-                      {services.slice(0, 5).map((svc, idx) => (
-                        <li className="nav__svc-item" key={`d-${idx}`}>
-                          <button
-                            className="nav__svc-toggle"
-                            type="button"
-                            onClick={() => setOpenSub(openSub === idx ? null : idx)}
-                          >
-                            <span className={`nav__dropdown-icon nav__dropdown-icon--${svc.color}`}>
-                              <i className={svc.icon}></i>
-                            </span>
-                            <span className="nav__svc-info">
-                              <span className="nav__svc-name">{svc.name}</span>
-                              <span className="nav__svc-desc">{svc.desc}</span>
-                            </span>
-                            <i className="fa-solid fa-chevron-right nav__svc-chevron"></i>
-                          </button>
-                          {openSub === idx && (
-                            <ul className="nav__svc-subs">
-                              {svc.subs.map((sub, si) => (
-                                <li key={si}>
-                                  <Link href={`${svc.href}${sub.hash}`} onClick={closeMenu}>
-                                    <i className="fa-solid fa-circle-dot"></i> {sub.label}
-                                  </Link>
-                                </li>
-                              ))}
-                              <li className="nav__svc-page-link">
-                                <Link href={svc.href} onClick={closeMenu}>
-                                  View {svc.name} <i className="fa-solid fa-arrow-right"></i>
-                                </Link>
-                              </li>
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="nav__dropdown-section">
-                    <div className="nav__dropdown-section-title">Growth Services</div>
-                    <ul className="nav__svc-list">
-                      {services.slice(5).map((svc, i) => {
-                        const idx = i + 5;
-                        return (
-                          <li className="nav__svc-item" key={`g-${idx}`}>
-                            <button
-                              className="nav__svc-toggle"
-                              type="button"
-                              onClick={() => setOpenSub(openSub === idx ? null : idx)}
-                            >
-                              <span className={`nav__dropdown-icon nav__dropdown-icon--${svc.color}`}>
-                                <i className={svc.icon}></i>
-                              </span>
-                              <span className="nav__svc-info">
-                                <span className="nav__svc-name">{svc.name}</span>
-                                <span className="nav__svc-desc">{svc.desc}</span>
-                              </span>
-                              <i className="fa-solid fa-chevron-right nav__svc-chevron"></i>
-                            </button>
-                            {openSub === idx && (
-                              <ul className="nav__svc-subs">
-                                {svc.subs.map((sub, si) => (
-                                  <li key={si}>
-                                    <Link href={`${svc.href}${sub.hash}`} onClick={closeMenu}>
-                                      <i className="fa-solid fa-circle-dot"></i> {sub.label}
-                                    </Link>
-                                  </li>
-                                ))}
-                                <li className="nav__svc-page-link">
-                                  <Link href={svc.href} onClick={closeMenu}>
-                                    View {svc.name} <i className="fa-solid fa-arrow-right"></i>
-                                  </Link>
-                                </li>
-                              </ul>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
+                <i className="fa-solid fa-chevron-down nav__dropdown-arrow" aria-hidden="true"></i>
+              </button>
+
+              <div className="nav__dropdown" id="services-dropdown">
+                <div className="nav__dropdown-section">
+                  <div className="nav__dropdown-section-title">3 Core Pillars</div>
+                  <ul className="nav__svc-list">
+                    {domains.map((d) => (
+                      <li className="nav__svc-item" key={d.slug}>
+                        <Link
+                          href={domainPath(d.slug)}
+                          className="nav__svc-toggle"
+                          onClick={closeMenu}
+                          tabIndex={servicesOpen ? 0 : -1}
+                        >
+                          <span className={`nav__dropdown-icon nav__dropdown-icon--${iconColor[d.tone]}`} aria-hidden="true">
+                            <i className={d.icon}></i>
+                          </span>
+                          <span className="nav__svc-info">
+                            <span className="nav__svc-name">{d.num}. {d.name}</span>
+                            <span className="nav__svc-desc">{d.tagline}</span>
+                          </span>
+                          <i className="fa-solid fa-arrow-right nav__svc-chevron" aria-hidden="true"></i>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/#services"
+                    className="nav__dropdown-all"
+                    onClick={closeMenu}
+                    tabIndex={servicesOpen ? 0 : -1}
+                  >
+                    Overview of all 3 pillars <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </Link>
                 </div>
-              )}
+              </div>
             </li>
 
             <li className="nav__item">
               <Link href="/about" className="nav__link" onClick={closeMenu}>
                 About
+              </Link>
+            </li>
+            <li className="nav__item">
+              <Link href="/blog" className="nav__link" onClick={closeMenu}>
+                Blog
               </Link>
             </li>
             <li className="nav__item">
@@ -279,31 +159,37 @@ export default function Header() {
             </li>
           </ul>
 
-          <div
+          <button
+            type="button"
             className="nav__close"
             id="nav-close"
+            aria-label="Close menu"
             onClick={closeMenu}
           >
-            <i className="fa-solid fa-xmark"></i>
-          </div>
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <div className="nav__actions">
           <a
-            href="https://calendly.com/hello-growmos/30min"
+            href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--primary"
           >
             Book a call
           </a>
-          <div
+          <button
+            type="button"
             className="nav__toggle"
             id="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="nav-menu"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            <i className="fa-solid fa-bars"></i>
-          </div>
+            <i className="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
         </div>
       </nav>
     </header>

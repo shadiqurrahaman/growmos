@@ -2,6 +2,7 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import WhatsAppContact from "@/components/WhatsAppContact";
+import { SERVICE_OPTIONS } from "@/lib/domains";
 
 export default function ContactPage() {
  const [form, setForm] = useState({ firstName:"", lastName:"", email:"", phone:"", service:"", message:"" });
@@ -126,10 +127,7 @@ export default function ContactPage() {
  <label className="contact-form__label">Service You&apos;re Interested In</label>
  <select className="contact-form__select" value={form.service} onChange={e=>setForm(p=>({...p,service:e.target.value}))}>
  <option value="" disabled>Select a service</option>
- <option value="digital-marketing">Digital Marketing</option>
- <option value="software-development">Custom Software Development</option>
- <option value="bi-reporting-ai">BI, Reporting &amp; AI Integration</option>
- <option value="other">Other</option>
+ {SERVICE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
  </select>
  </div>
  <div className="contact-form__group">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WHATSAPP_PHONE } from "@/lib/domains";
 
 /**
  * Reusable WhatsApp contact card.
@@ -10,8 +11,8 @@ import Image from "next/image";
  * Aspect ratio of the source image is ~1:1 (1080×1070), so the card stays square.
  */
 export default function WhatsAppContact({
-  phone = "15551234567",
-  message = "Hi GrowMos, I'd like to chat about a data project.",
+  phone = WHATSAPP_PHONE,
+  message = "Hi GrowMos, I want to learn more about how you can grow my business.",
   label = "Chat on WhatsApp",
   title = "Message us on WhatsApp",
   subtitle = "Scan the QR with your phone, or tap the button below on mobile.",

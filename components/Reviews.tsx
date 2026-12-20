@@ -7,13 +7,13 @@ export default function Reviews() {
  <section className="reviews-section" id="reviews">
  <div className="container">
  <header className="reviews-section__header">
- <span className="reviews-section__kicker">Selected outcomes</span>
+ <span className="reviews-section__kicker">Client outcomes</span>
  <h2 className="reviews-section__title">
- See why teams <span className="gradient-text">trust GrowMos</span> with their data
+ Real results for <span className="gradient-text">growing businesses</span>
  </h2>
  <p className="reviews-section__sub">
- 20+ clients across B2B SaaS, e-commerce, and agencies. Real pipelines, real
- dashboards, real numbers not generic praise.
+ 20+ clients across e-commerce, SaaS, and agencies. Real numbers, not
+ generic praise.
  </p>
  </header>
 

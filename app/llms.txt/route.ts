@@ -1,50 +1,48 @@
 // Short, curated machine-readable summary for LLM crawlers
 // (Google AI Overviews, ChatGPT, Perplexity, Claude web, etc.).
 // See: https://llmstxt.org/ spec (Answer.AI / Jeremy Howard).
+// Domain content comes from lib/domains.ts so it never drifts from the site.
+
+import { CALENDLY_URL, domainPath, domains, whatsappUrl } from "@/lib/domains";
+import { pageUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+const domainLines = domains
+  .map((d) => `- [${d.num}. ${d.name}](${pageUrl(domainPath(d.slug))}): ${d.cardSummary} Target KPI: ${d.kpi}.`)
+  .join("\n");
+
 const body = `# GrowMos
 
-> Data engineering, BI dashboards, and cloud data warehouses for ambitious B2B teams. We design, build, and run the data platform behind faster decisions and measurable growth — from ingestion (Fivetran, Airbyte) through transformation (dbt) to warehouse (BigQuery, Microsoft Fabric, Snowflake) and BI (Power BI, Metabase).
+> We use Data, AI, and smart ads to turn your budget into real sales and profit. GrowMos combines Online Presence & Strategy, GTM Engineering, and AI Automation into one unified system, so clients get more customers, stop wasting ad spend, and see their real net profit every day.
 
-## Core Data Services
+## 3 Core Pillars
 
-- [Data Pipeline Engineering](https://www.growmos.com/data-pipeline-engineering): Production Fivetran, Airbyte and dbt pipelines with 99.5% uptime — tested, documented, and observed end-to-end.
-- [Cloud Data Warehousing](https://www.growmos.com/cloud-data-warehousing): BigQuery, Microsoft Fabric and Snowflake architecture, migration, and cost optimisation for B2B scale.
-- [BI & Dashboard Development](https://www.growmos.com/bi-dashboards): Executive-grade Power BI and Metabase dashboards tied to KPIs your team actually uses. First dashboard in 4 weeks.
-- [BI Reporting & AI](https://www.growmos.com/bi-reporting-ai): AI-assisted reporting and natural-language Q&A on top of your warehouse.
-- [CRM Data Integration](https://www.growmos.com/crm-data-integration): Unify Salesforce, HubSpot and ad platforms into a single source of truth — multi-touch attribution and customer-360 analytics.
-- [Reverse ETL Activation](https://www.growmos.com/reverse-etl-activation): Push warehouse data into Salesforce, HubSpot and ad platforms with Hightouch and Census. Activate segments in minutes.
+${domainLines}
+- Full Growth Partnership: all three pillars under one team, one roadmap, and one profit dashboard.
 
-## Growth & Engineering Services
-
-- [Custom Software Development](https://www.growmos.com/custom-software-development): Internal tools, dashboards, and data apps built for B2B teams. Senior engineers from day one.
-- [Google Ads Management](https://www.growmos.com/google-ads): Google Ads campaign management tied to your CRM and warehouse.
-- [Meta Ads Management](https://www.growmos.com/meta-ads): Facebook and Instagram ads with closed-loop attribution.
-- [Social Media Management](https://www.growmos.com/social-media-management): Organic social content, calendar, and analytics.
-- [AI Video Editing](https://www.growmos.com/ai-video-editing): AI-assisted video editing for ads and organic content.
+Landing pages, ad creatives, tracking, dashboards, and custom scripts are delivered inside these pillars where the outcome needs them.
 
 ## Integrations
 
-- [Salesforce Integration](https://www.growmos.com/integrations/salesforce): Sync Salesforce into your warehouse with full attribution.
-- [HubSpot Integration](https://www.growmos.com/integrations/hubspot): HubSpot contacts, deals, and engagement synced with multi-touch attribution.
+- [Salesforce Integration](${pageUrl("/integrations/salesforce")}): Sync Salesforce into your warehouse with full attribution.
+- [HubSpot Integration](${pageUrl("/integrations/hubspot")}): HubSpot contacts, deals, and engagement synced with multi-touch attribution.
 
 ## Resources
 
-- [Blog](https://www.growmos.com/blog): Data engineering, BI, and analytics insights from the GrowMos team.
-- [About GrowMos](https://www.growmos.com/about): The team behind every GrowMos engagement.
-- [Contact](https://www.growmos.com/contact): Get in touch — book a 30-minute call.
+- [Blog](${pageUrl("/blog")}): Growth, data, and automation insights from the GrowMos team.
+- [About GrowMos](${pageUrl("/about")}): The team behind every GrowMos engagement.
+- [Contact](${pageUrl("/contact")}): Get in touch or book a 30-minute call.
 
 ## About
 
-GrowMos is a B2B data team founded in 2022. We work with SaaS, e-commerce, EdTech, and retail companies that have outgrown spreadsheets but don't yet want to staff a full in-house data team. Typical engagements start with a 1-week fixed-fee discovery sprint, then a 4–12 week build, then optional retainer for ongoing monitoring and optimisation.
+GrowMos was founded in 2022 and works with e-commerce, D2C, retail, SaaS, and service businesses across the Americas, Europe, and Asia. Engagements start with a 1-week fixed-fee discovery and profit audit, then weekly build sprints, then an ongoing partnership for monitoring and optimisation.
 
 ## Contact
 
 - Email: hello@growmos.com
-- WhatsApp: https://wa.me/15551234567
-- Book a call: https://calendly.com/hello-growmos/30min
+- WhatsApp: ${whatsappUrl("Hi GrowMos")}
+- Book a call: ${CALENDLY_URL}
 `;
 
 export function GET() {

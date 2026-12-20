@@ -62,10 +62,15 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  // app/favicon.ico is picked up automatically (16/32/48 multi-size).
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -120,15 +125,15 @@ const organizationJsonLd = {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/images/growmos.jpg`,
-        width: 1408,
-        height: 1275,
+        url: `${siteUrl}/images/brand/growmos-icon-512.png`,
+        width: 512,
+        height: 512,
       },
       image: {
         "@type": "ImageObject",
-        url: `${siteUrl}/images/growmos.jpg`,
-        width: 1408,
-        height: 1275,
+        url: `${siteUrl}/images/brand/og-image.png`,
+        width: 1200,
+        height: 630,
       },
       description: siteDescription,
       slogan: siteTagline,
@@ -242,7 +247,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         {/*
